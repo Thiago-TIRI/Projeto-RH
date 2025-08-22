@@ -38,3 +38,11 @@ Suporta upload interno e webhook de **WhatsApp** (API oficial opcional) e **Z-AP
 - Ajuste RLS/políticas conforme produção.
 
 > Segurança: **nunca** commite segredos (`.env` está ignorado). Rotacione chaves ao ir para produção.
+
+
+## Deploy na Vercel (com Dockerfile, sem `vercel.json`)
+1. Faça push deste repo no GitHub (sem o `.env`).
+2. Na Vercel: **New Project → Import Git Repo**.
+3. Em **Build & Output Settings**, não defina Build Command/Output Directory (o Dockerfile será detectado automaticamente).
+4. Em **Environment Variables**, cadastre as variáveis do `.env` (sem aspas).
+5. Deploy. Teste `GET /health`.
